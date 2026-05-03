@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HomeAssist - Trusted Home Services</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+
+</head>
+<body>
+
+  <!-- Navbar -->
+ <nav class="navbar">
+  <a class="logo" href="#">
+    <img src="./assets/logo.png" alt="logo">
+  </a>
+
+  <div class="nav-menu" id="navMenu">
+
+  <div class="nav-links center">
+    <a href="#">Home</a>
+    <a href="#service">Services</a>
+    <a href="#work">How it Works</a>
+    <a href="#faq">Faq's</a>
+  </div>
+
+  <div class="nav-links">
+    <a href="login.html" class="btn btn-outline">Login</a>
+    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+  </div>
+
+</div>
+  <!-- Navbar mein ye button add karo -->
+<button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+</nav>
+
+  <!-- Hero Section -->
+<section class="hero">
+
+  <!-- 🎥 VIDEO -->
+<video autoplay muted loop playsinline class="hero-video" id="heroVideo">
+</video>
+
+  <!-- DARK OVERLAY -->
+  <div class="hero-overlay"></div>
+
+  <!-- CONTENT -->
+  <div class="hero-content">
+    <h1>Find Trusted Local Service Providers</h1>
+    <p>Plumber, Electrician, AC Repair, Cleaning, and much more — all in one place.</p>
+
+   <div class="search-box">
+  <input type="text" placeholder="What service do you need? (e.g. Plumber)">
+
+  <div class="divider"></div>
+
+  <!-- 🔽 LOCATION DROPDOWN -->
+  <select class="location-dropdown">
+    <option value="">Select Location</option>
+    <option>karachi</option>
+    <option>lahore</option>
+    <option>islamabad</option>
+    <option>rawalpindi</option>
+    <option>faisalabad</option>
+  </select>
+
+  <button>Search</button>
+</div>
+  </div>
+
+</section>
+
+<section class="stats">
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i class="fas fa-hard-hat"></i>
+    </div>
+    <h2 class="count" data-target="500">0</h2>
+    <p>Registered Workers</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i class="fas fa-smile"></i>
+    </div>
+    <h2 class="count" data-target="1200">0</h2>
+    <p>Happy Customers</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i class="fas fa-city"></i>
+    </div>
+    <h2 class="count" data-target="10">0</h2>
+    <p>Cities Covered</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat-icon">
+      <i class="fas fa-tools"></i>
+    </div>
+    <h2 class="count" data-target="25">0</h2>
+    <p>Services Available</p>
+  </div>
+
+</section>
+  <div id="cards"></div>
+
+  <!-- How It Works -->
+  <section id="work">
+  <h2 class="section-title">How It Works</h2>
+  <div class="cards-container">
+
+    <div class="card">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <h3>Search for a Service</h3>
+      <p>Find the service you need according to your requirement</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-user"></i>
+      <h3>Book a Professional</h3>
+      <p>Choose the best from verified and trusted workers</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-handshake"></i>
+      <h3>Relax & Get the Job Done</h3>
+      <p>We handle the work for you so you can stay stress-free</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Popular Services -->
+  <section style="background: var(--light);"  id="service"  >
+    <h2 class="section-title">Popular Services</h2>
+    <div class="cards-container-services">
+      <div class="services-card">
+        <i class="fa-solid fa-wrench"></i>
+        <h4> Plumbing</h4>
+       <button class="Services-btn">View Workers</button>
+      </div>
+      <div class="services-card">
+        <i class="fa-solid fa-bolt-lightning"></i>
+        <h4> Electrical</h4>
+        <button class="Services-btn">View Workers</button>
+      </div>
+      <div class="services-card">
+    <i class="fa-solid fa-snowflake"></i>
+        <h4>AC Repair</h4>
+         <button class="Services-btn">View Workers</button>
+      </div>
+      <div class="services-card">
+        <i class="fa-solid fa-broom"></i>
+        <h4> Cleaning</h4>
+        <button class="Services-btn">View Workers</button>
+      </div>
+       <div class="services-card">
+       <i class="fa-solid fa-paint-roller"></i>
+        <h4> Painter</h4>
+         <button class="Services-btn">View Workers</button>
+      </div>
+       <div class="services-card">
+        <i class="fa-solid fa-hammer"></i>
+        <h4> Carpenter</h4>
+        <button class="Services-btn">View Workers</button>
+      </div>
+       <div class="services-card">
+       <i class="fa-solid fa-truck"></i>
+        <h4> Shifting</h4>
+       <button class="Services-btn">View Workers</button>
+      </div>
+       <div class="services-card">
+       <i class="fa-solid fa-car"></i>
+        <h4> Mechanic</h4>
+       <button class="Services-btn">View Workers</button>
+      </div>
+    </div>
+  </section>
+
+
+<section>
+  <h2 class="section-title">Our Top Workers</h2>
+
+  <div class="cards-container">
+
+    <div class="card  worker-card">
+        <img src="./assets/plumber.jpg " alt="">
+      <h3>Ahmed Khan</h3>
+      <p>Plumber</p>
+      <p>Karachi</p>
+      <p>⭐ 4.5</p>
+    </div>
+
+    <div class="card worker-card">
+        <img src="./assets/electrician.jpg" alt="">
+      <h3>Usman Ali</h3>
+      <p>Electrician</p>
+      <p>Lahore</p>
+      <p>⭐ 5.0</p>
+    </div>
+
+    <div class="card worker-card">
+        <img src="./assets/painter.jpg" alt="">
+      <h3>Bilal Hussain</h3>
+      <p>Painter</p>
+      <p>Islamabad</p>
+      <p>⭐ 4.0</p>
+    </div>
+
+    <div class="card worker-card">
+        <img src="./assets/carpentair.avif" alt="">
+      <h3>Farhan Raza</h3>
+      <p>Carpenter</p>
+      <p>Peshawar</p>
+      <p>⭐ 4.5</p>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Why Choose Us -->
+  <section class="why-section">
+  <h2 class="section-title">Why Choose HomeAssist?</h2>
+
+  <div class="why-container">
+
+    <div class="why-card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h4>Secure Payments</h4>
+      <p>100% secure escrow system for safe transactions</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-user-check"></i>
+      <h4>Verified Professionals</h4>
+      <p>Background-checked and trusted workers</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-headset"></i>
+      <h4>24/7 Support</h4>
+      <p>Round-the-clock customer assistance</p>
+    </div>
+
+    <div class="why-card">
+      <i class="fa-solid fa-star"></i>
+      <h4>Top Rated</h4>
+      <p>Only highly rated professionals (4.5+)</p>
+    </div>
+
+  </div>
+</section>
+<!-- FAQ Section -->
+<!-- FAQ Section -->
+<section class="faq-section" id="faq">
+  <h2 class="section-title">Frequently Asked Questions</h2>
+  
+  <div class="faq-container">
+    
+    <div class="faq-item">
+      <div class="faq-question">
+        <h4>Are the workers verified?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, all workers go through background checks and document verification before joining the platform. Each worker has a verified badge on their profile.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h4>How does the payment work?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>We use a secure escrow system. Payment is held until you approve the work. This keeps both parties safe.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h4>Can I get a refund if I cancel?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Yes, you can get a full refund if you cancel within 24 hours of booking. After that, refund depends on our cancellation policy.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h4>How quickly can I get a service?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Urgent services are usually available within 2-4 hours. Regular services may take 12 to 48 hours depending on your location and worker availability.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <h4>Can I see the worker's ratings and reviews?</h4>
+        <i class="fa-solid fa-chevron-down"></i>
+      </div>
+      <div class="faq-answer">
+        <p>Yes! You can view each worker’s rating, reviews, and past work photos before booking.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Reviews / Testimonials Section -->
+<section class="reviews-section">
+  <h2 class="section-title">What Our Customers Say</h2>
+  
+  <div class="reviews-container">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Excellent service! The plumber arrived on time and fixed the issue quickly. Very professional and honest."</p>
+      <div class="reviewer">
+        <img src="./assets/user.png" alt="Sarah Ahmed">
+        <div>
+          <h4>Sarah Ahmed</h4>
+          <p>Karachi • Verified Customer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"AC repair was done perfectly. The technician explained everything clearly. Will definitely use again!"</p>
+      <div class="reviewer">
+        <img src="./assets/user.png" alt="Bilal Khan">
+        <div>
+          <h4>Bilal Khan</h4>
+          <p>Lahore • Verified Customer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The painter did an amazing job. Clean work and reasonable price. Highly recommended!"</p>
+      <div class="reviewer">
+        <img src="./assets/user.png" alt="Ayesha Malik">
+        <div>
+          <h4>Ayesha Malik</h4>
+          <p>Islamabad • Verified Customer</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LOGO + ABOUT -->
+    <div class="footer-col">
+      <h3 class="footer-logo">🏠 HomeAssist</h3>
+      <p>Your trusted platform to find verified home service professionals anytime, anywhere.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#service">Services</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Plumbing</a>
+      <a href="#">Electrician</a>
+      <a href="#">Cleaning</a>
+      <a href="#">AC Repair</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: support@homeassist.com</p>
+      <p>Phone: +92 300 1234567</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2025 HomeAssist | All Rights Reserved</p>
+  </div>
+
+</footer>
+ <script src="app.js"></script>
+</body>
+</html>

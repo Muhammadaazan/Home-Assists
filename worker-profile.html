@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Profile</title>
+  <link rel="stylesheet" href="worker-profile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <nav class="navbar">
+        <a class="logo" href="#">
+            <img src="./assets/image/home.jpg" style="width: 100px; height: 75px;" alt="Home Assists">
+        </a>
+        <div class="nav-links">
+            <a href="worker-home.html">Home</a>
+            <a href="#">Services</a>
+            <a href="#">How it Works</a>
+            <a href="#">About</a>
+            <button onclick="logoutUser()" class="btn btn-primary">
+    Logout
+</button>
+        </div>
+    </nav>
+<div class="main-container">
+
+      <div class="side-nav">
+    <div class="nav-options">
+
+        
+        <div class="side-header">
+            <img src="assets/image/download.jpg" alt="user">
+            <h3>Usman Ali</h3>
+            <p>Carpenter • Pro Worker</p>
+        </div>
+
+        <hr>
+
+        <ul>
+            <li><i class="fa-solid fa-house"></i><a href="worker-home.html">Home</a></li>
+            <li><i class="fa-solid fa-calendar-check"></i><a href="#">Bookings</a></li>
+            <li><i class="fa-solid fa-screwdriver-wrench"></i><a href="#">My Services</a></li>
+            <li><i class="fa-solid fa-money-bill-trend-up"></i><a href="#">Earnings</a></li>
+            <li><i class="fa-solid fa-wallet"></i><a href="worker-wallet.html">Wallet</a></li>
+            <li><i class="fa-solid fa-chart-line"></i><a href="#">Analytics</a></li>
+            <li><i class="fa-solid fa-star"></i><a href="#">Reviews</a></li>
+            <li><i class="fa-solid fa-user"></i><a href="worker-profile.html">Profile</a></li>
+            <li><i class="fa-solid fa-toggle-on"></i><a href="#">Availability</a></li>
+            <li><i class="fa-solid fa-crown"></i><a href="premium.html">Subscriptions</a></li>
+            <li><i class="fa-solid fa-circle-question"></i><a href="worker-help-support.html">Help & Support</a></li>
+        </ul>
+
+        <!-- BOTTOM STATUS + LOGOUT -->
+        <div class="side-bottom">
+            <div class="status-box">
+                <span class="dot"></span>
+                <p>Online</p>
+            </div>
+
+            <button class="log">Logout</button>
+        </div>
+
+    </div>
+</div>
+
+
+  <main class="container">
+    <div class="main-section">
+       <div class="head">
+                <h1>My Profile</h1>
+                <div class="tgl-btn">
+                    <label class="toggle">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                        <span class="status"></span>
+                    </label>
+                </div>
+                <div class="workker">
+                    <img src="assets/image/download.jpg" alt="" height="80px" class="worker">
+                    <div class="Worker-little-about">
+                        <h3 class="worker-name">Usman Ali</h3>
+                        <p class="worker-profession">Carpenter</p>
+                    </div>
+                </div>  
+            </div>
+
+    </div>
+    <a href="#" class="back-link">
+      <i class="fa-solid fa-arrow-left"></i> Back to Workers
+    </a>
+
+    <div class="content">
+
+     
+      <div class="left-section">
+        <div class="profile-card">
+          <img src="assets/image/person.jpg" alt="worker" class="worker-image">
+
+          <div class="worker-info">
+            <h1>Usman Ali <i class="fa-solid fa-circle-check"></i></h1>
+            <p class="profession">Plumber</p>
+
+            <p class="rating">
+              <i class="fa-solid fa-star"></i>
+              4.9 (120 Reviews)
+            </p>
+
+            <div class="details">
+              <span><i class="fa-regular fa-calendar"></i> 5+ Years Experience</span>
+              <span><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</span>
+            </div>
+
+            <div class="about">
+              <h3>About Me</h3>
+              <p>
+                Professional plumber with 5+ years experience in all plumbing
+                services. I provide reliable, fast and affordable solutions
+                for all your plumbing problems.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-box">
+          <h2>Services</h2>
+
+          <div class="services-grid">
+            <div class="service-card">
+              <i class="fa-solid fa-faucet"></i>
+              <h4>Pipe Leakage</h4>
+              <p>Find and fix all types of pipe leakage issues.</p>
+            </div>
+
+            <div class="service-card">
+              <i class="fa-solid fa-toilet"></i>
+              <h4>Bathroom Installation</h4>
+              <p>Professional bathroom installation and fitting.</p>
+            </div>
+
+            <div class="service-card">
+              <i class="fa-solid fa-water"></i>
+              <h4>Water Tank Cleaning</h4>
+              <p>Clean your water tanks and keep water safe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right section -->
+      <aside class="right-section">
+        <div class="rate-box">
+          <p>Service Rate</p>
+          <h2>Rs. 800 <span>/ hour</span></h2>
+
+          <div class="available">
+            <span class="dot"></span> Available
+          </div>
+
+          <button class="book-btn">Book Now</button>
+
+          <div class="actions">
+            <button><i class="fa-regular fa-message"></i> Message</button>
+            <button><i class="fa-solid fa-phone"></i> Call</button>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <i class="fa-regular fa-shield"></i>
+            <div>
+              <h4>Verified Professional</h4>
+              <p>Identity verified and background checked</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <h4>On-Time Service</h4>
+              <p>Punctual and reliable service</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <i class="fa-regular fa-thumbs-up"></i>
+            <div>
+              <h4>Satisfaction Guarantee</h4>
+              <p>100% satisfaction or your money back</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+              <h4>24/7 Support</h4>
+              <p>We are here to help anytime</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+  </div>
+   <footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- LOGO + ABOUT -->
+    <div class="footer-col">
+      <img class="dmg" src="assets/image/logo.png" height="130px" alt="">
+      <p>Your trusted platform to find verified home service professionals anytime, anywhere.</p>
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#">Plumbing</a>
+      <a href="#">Electrician</a>
+      <a href="#">Cleaning</a>
+      <a href="#">AC Repair</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: support@homeassist.com</p>
+      <p>Phone: +92 300 1234567</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2025 HomeAssist | All Rights Reserved</p>
+  </div>
+
+</footer>
+
+</body>
+<script src="profile.js"></script>
+<script>
+    function logoutUser() {
+    auth.signOut()
+        .then(() => {
+            window.location.href = "landing.html";
+        })
+        .catch((error) => {
+            console.log("Logout error:", error);
+        });
+}
+</script>
+</html>

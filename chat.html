@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - Home Assists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body class="text-slate-800 bg-[#FAFBFF] font-['Plus_Jakarta_Sans']">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button id="open-sidebar" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/logo.png" alt="Home Assists logo" class="site-logo-img w-32 object-contain">
+                </div>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-slate-500"></i>
+                </div>
+                <a href="notifications.html" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white font-bold">5</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+                <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/logo.png" alt="Home Assists logo" class="sidebar-logo-img">
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+                <a href="user-home.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Home</span>
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="booking.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Bookings</span>
+                </a>
+                <a href="chat.html" class="flex items-center gap-3 p-3 sidebar-active font-medium">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="wallet.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>History</span>
+                </a>
+                <a href="notifications.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl relative">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="font-medium">Notifications</span>
+                    <span class="absolute right-3 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">5</span>
+                </a>
+                <a href="premium.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-yellow-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="crown" class="w-5 h-5 text-yellow-500"></i>
+                    <span>Premium</span>
+                </a>
+                <a href="help.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help &amp; Support</span>
+                </a>
+                <a href="setting.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm relative overflow-visible">
+                <div class="absolute -top-3 -right-3 w-14 h-14 bg-blue-100 rounded-full opacity-40"></div>
+                <div class="relative">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mb-3 shadow border border-slate-100">
+                        <i data-lucide="crown" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Upgrade to Premium</h4>
+                    <p class="text-xs text-blue-700 mb-4">Get more benefits &amp; save more!</p>
+                    <a href="premium.html" class="block text-center w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition">
+                        Upgrade Now
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Desktop Header -->
+                        <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b sticky top-0 z-40">
+                <div class="flex items-center gap-6 flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 text-slate-500 min-w-max">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm">Lahore, Pakistan</span>
+                    </div>
+                    <div class="flex flex-1 items-center bg-slate-100 rounded-xl px-4 py-2">
+                        <input id="desktop-search" type="text" placeholder="Search for services (e.g. plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm">
+                        <button class="ml-2 bg-blue-600 p-1.5 rounded-lg text-white">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Become a Worker
+                    </a>
+                    <div class="flex items-center gap-4 border-l pl-6">
+                        <button class="text-slate-500 relative">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full pr-4 border border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold leading-none">Usman Ali</span>
+                                <span class="text-[10px] text-slate-500">Customer</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Content -->
+            <div class="flex-1 flex gap-6 p-4 lg:p-8 min-w-0">
+                <!-- Chat List (Desktop only) -->
+                <div class="hidden lg:flex flex-col w-80 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b">
+                        <div class="flex items-center bg-slate-100 rounded-xl px-4 py-2 mb-4">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-3"></i>
+                            <input type="text" placeholder="Search conversations..." class="bg-transparent border-none outline-none w-full text-sm">
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 px-3 py-2 rounded-lg bg-blue-50 text-blue-600 text-sm font-medium hover:bg-blue-100 transition-colors">
+                                All
+                            </button>
+                            <button class="flex-1 px-3 py-2 rounded-lg text-slate-600 text-sm font-medium hover:bg-slate-100 transition-colors">
+                                Unread
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-y-auto">
+                        <!-- Chat items would go here -->
+                        <div class="p-4 border-b hover:bg-slate-50 cursor-pointer transition-colors">
+                            <div class="flex items-center gap-3 mb-2">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="User" class="w-10 h-10 rounded-full object-cover">
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium text-slate-800 truncate">John Doe</h4>
+                                    <p class="text-xs text-slate-500 truncate">Thanks for the quick repair! Will book again...</p>
+                                </div>
+                                <span class="text-xs text-slate-400 whitespace-nowrap">2m ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Area -->
+                <div class="flex-1 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                    <!-- Chat Header -->
+                    <div class="p-6 border-b flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="User" class="w-12 h-12 rounded-full object-cover">
+                            <div>
+                                <h3 class="font-bold text-slate-800">John Doe</h3>
+                                <p class="text-xs text-slate-500">Carpenter • Pro Worker</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                                <i data-lucide="phone" class="w-5 h-5 text-slate-600"></i>
+                            </button>
+                            <button class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                                <i data-lucide="video" class="w-5 h-5 text-slate-600"></i>
+                            </button>
+                            <button class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                                <i data-lucide="more-vertical" class="w-5 h-5 text-slate-600"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="flex-1 overflow-y-auto p-6 space-y-4" id="text">
+                        <!-- Messages will be added here -->
+                        <div class="flex justify-start">
+                            <div class="max-w-xs bg-slate-100 text-slate-800 px-4 py-2 rounded-2xl rounded-tl-none">
+                                <p>Hello! How can I help you today?</p>
+                                <span class="text-xs text-slate-500 mt-1 block">10:30 AM</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="max-w-xs bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-tr-none">
+                                <p>I need help with my pipe repair</p>
+                                <span class="text-xs text-blue-100 mt-1 block">10:35 AM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="p-6 border-t">
+                        <!-- Document Options -->
+                        <div id="document-section" class="mb-4 hidden">
+                            <div class="flex gap-3 flex-wrap">
+                                <button class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors text-slate-700 font-medium text-sm">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    Share Location
+                                </button>
+                                <button class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors text-slate-700 font-medium text-sm">
+                                    <i data-lucide="image" class="w-4 h-4"></i>
+                                    Send Photo
+                                </button>
+                                <button class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors text-slate-700 font-medium text-sm">
+                                    <i data-lucide="file" class="w-4 h-4"></i>
+                                    Send Document
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Input Area -->
+                        <div class="flex items-center gap-3">
+                            <button id="toggle-doc" class="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-600">
+                                <i data-lucide="plus" class="w-6 h-6"></i>
+                            </button>
+                            <div class="flex-1 flex items-center bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:bg-white transition-all">
+                                <input id="msg" type="text" placeholder="Type a message..." class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-slate-400">
+                                <button onclick="send()" class="ml-2 p-1 text-blue-600 hover:text-blue-700 transition-colors">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white mt-auto">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-bold mb-4">Home Assists</h3>
+                    <p class="text-slate-400 text-sm">Your trusted platform to find verified home service professionals anytime, anywhere.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="user-home.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Plumbing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrician</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AC Repair</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <p class="text-slate-400 text-sm">Email: support@homeassist.com</p>
+                    <p class="text-slate-400 text-sm">Phone: +92 300 1234567</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-400 text-sm">
+                <p>© 2025 HomeAssist | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="user-script.js"></script>
+    <script src="chat.js"></script>
+    <script>
+        // Sidebar management
+        const setupSidebar = () => {
+            const sidebar = document.getElementById('main-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const closeBtn = document.getElementById('close-sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    sidebar.classList.remove('-translate-x-full');
+                    overlay.classList.remove('hidden');
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                });
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', setupSidebar);
+
+        // Document toggle
+        document.getElementById('toggle-doc').addEventListener('click', function() {
+            const docSection = document.getElementById('document-section');
+            docSection.classList.toggle('hidden');
+        });
+
+        // Send function
+        function send() {
+            const input = document.getElementById('msg');
+            const messageText = input.value.trim();
+            if (messageText) {
+                const chatArea = document.getElementById('text');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'flex justify-end';
+                messageDiv.innerHTML = `
+                    <div class="max-w-xs bg-blue-600 text-white px-4 py-2 rounded-2xl rounded-tr-none">
+                        <p>${messageText}</p>
+                        <span class="text-xs text-blue-100 mt-1 block">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                `;
+                chatArea.appendChild(messageDiv);
+                chatArea.scrollTop = chatArea.scrollHeight;
+                input.value = '';
+            }
+        }
+
+        // Submit on Enter
+        document.getElementById('msg').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                send();
+            }
+        });
+    </script>
+</body>
+</html>

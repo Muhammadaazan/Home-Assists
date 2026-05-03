@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeAssist - Signup</title>
+<link rel="stylesheet" href="login.css">
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<style>
+  .toast{position:fixed;top:20px;right:20px;padding:16px 28px;border-radius:12px;color:white;font-weight:600;z-index:10000;opacity:0;transition:all .4s;}
+  .toast.show{opacity:1;}
+  .toast.success{background:#10b981;}
+  .toast.error{background:#ef4444;}
+</style>
+</head>
+<body>
+
+
+
+<div class="container">
+  <div class="left"><div class="left-content"><h1>Join HomeAssist</h1><p>Create account and start booking trusted services</p></div></div>
+
+  <div class="right">
+    <div class="roles">
+      <div class="role active" onclick="switchRole('customer')">Customer</div>
+      <div class="role" onclick="switchRole('worker')">Worker</div>
+    </div>
+
+    <!-- CUSTOMER FORM -->
+    <div id="customerForm" class="form-box active">
+      <div class="input-group"><label>Full Name</label><input type="text" id="customerName" placeholder="Ahmad Khan" required></div>
+      <div class="input-group"><label>Email</label><input type="email" id="customerEmail" placeholder="ahmad@example.com" required></div>
+      <div class="input-group"><label>Password</label><input type="password" id="customerPassword" placeholder="Minimum 6 characters" required></div>
+      <button class="btn signup-btn">Create Account</button>
+    </div>
+
+    <!-- WORKER FORM (EXPERIENCE + SAB KUCH) -->
+    <div id="workerForm" class="form-box">
+      <div class="input-group"><label>Full Name</label><input type="text" id="workerName" placeholder="Ahmad Khan" required></div>
+      <div class="input-group"><label>Email</label><input type="email" id="workerEmail" placeholder="ahmad@example.com" required></div>
+      <div class="input-group"><label>Phone Number</label><input type="tel" id="workerPhone" placeholder="+923001234567" required></div>
+      <div class="input-group"><label>Skill / Work Type</label><input type="text" id="workerSkill" placeholder="Electrician, Plumber, Cleaner etc." required></div>
+      <div class="input-group"><label>Experience (Years)</label><input type="number" id="workerExperience" placeholder="5" min="0" required></div>
+      <div class="input-group"><label>City</label><input type="text" id="workerCity" placeholder="Lahore, Karachi, Islamabad" required></div>
+      <div class="input-group"><label>Password</label><input type="password" id="workerPassword" placeholder="Minimum 6 characters" required></div>
+      <button class="btn signup-btn">Register as Worker</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAZDXtyBvwcRtKWR32XVmMF_nOoFtSjuHM",
+  authDomain: "home-assists-2c9c1.firebaseapp.com",
+  projectId: "home-assists-2c9c1",
+  storageBucket: "home-assists-2c9c1.firebasestorage.app",
+  messagingSenderId: "162468247546",
+  appId: "1:162468247546:web:9259f4b23589a17f46d643"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentRole = 'customer';
+
+// switch role
+function switchRole(role) {
+  currentRole = role;
+
+  document.querySelectorAll(".role").forEach(el => el.classList.remove("active"));
+
+  if (role === "customer") {
+    document.getElementById("customerForm").classList.add("active");
+    document.getElementById("workerForm").classList.remove("active");
+    document.querySelectorAll(".role")[0].classList.add("active");
+  } else {
+    document.getElementById("workerForm").classList.add("active");
+    document.getElementById("customerForm").classList.remove("active");
+    document.querySelectorAll(".role")[1].classList.add("active");
+  }
+}
+
+// ================= SIGNUP =================
+document.querySelectorAll(".signup-btn").forEach(btn => {
+  btn.onclick = async () => {
+
+    let name, email, password, data = {};
+
+    if (currentRole === "customer") {
+      name = document.getElementById("customerName").value.trim();
+      email = document.getElementById("customerEmail").value.trim();
+      password = document.getElementById("customerPassword").value;
+
+      data = {
+        role: "customer",
+        name,
+        email
+      };
+
+    } else {
+      name = document.getElementById("workerName").value.trim();
+      email = document.getElementById("workerEmail").value.trim();
+      password = document.getElementById("workerPassword").value;
+
+      const phone = document.getElementById("workerPhone").value.trim();
+      const skill = document.getElementById("workerSkill").value.trim();
+      const experience = document.getElementById("workerExperience").value;
+      const city = document.getElementById("workerCity").value.trim();
+
+      if (!phone || !skill || !city) {
+        alert("Saare fields bharo");
+        return;
+      }
+
+      data = {
+        role: "worker",
+        name,
+        email,
+        phone,
+        skill,
+        experience: Number(experience),
+        city
+      };
+    }
+
+    if (!name || !email || !password || password.length < 6) {
+      alert("Valid details bharo");
+      return;
+    }
+
+    btn.innerText = "Please wait...";
+    btn.disabled = true;
+
+    try {
+      const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+
+      await db.collection("users").doc(userCredential.user.uid).set({
+        ...data,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      alert("Account created successfully 🎉");
+
+      window.location.href = "login.html";
+
+    } catch (error) {
+      alert(error.message);
+    }
+
+    btn.innerText = currentRole === "customer" ? "Create Account" : "Register as Worker";
+    btn.disabled = false;
+  };
+});
+
+// expose
+window.switchRole = switchRole;
+</script>
+</body>
+</html>

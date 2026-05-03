@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Home Assists</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+
+        .content{
+            flex: 1;
+            padding: 30px 40px;
+            margin-left: 280px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            color: var(--navy);
+            margin-bottom: 30px;
+        }
+
+        .settings-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .setting-section {
+            margin-bottom: 40px;
+        }
+
+        .setting-section h3 {
+            font-size: 20px;
+            color: var(--navy);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .setting-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            padding: 8px 20px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--blue);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+
+        .nav-icons{
+    display:flex;
+    gap:14px;
+}
+
+.nav-icons i{
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#edf3ff;
+    border-radius:50%;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.nav-icons i:hover{
+    transform:scale(1.08);
+    box-shadow:0 10px 22px rgba(70,130,255,0.25);
+}
+
+.main-container{
+    display: flex;
+    gap: 24px;
+   
+    min-height: 100vh;
+    align-items: stretch;
+}
+
+
+.side-nav{
+    width: 280px;
+    min-height: 80vh;
+    display: flex;
+    margin-top: 60px;
+}
+
+.nav-options{
+    background: var(--light);
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 16px;
+    padding: 10px 0;
+    box-shadow: var(--shadow);
+}
+
+.nav-options ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-options li{
+    width: 100%;
+}
+
+.nav-options li a{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 22px;
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.nav-options li:hover a{
+    background: rgba(74, 144, 217, 0.18);
+    transform: translateX(4px);
+}
+
+.nav-options li.active a{
+    background: var(--blue);
+    color: white;
+    border-left: 4px solid var(--navy);
+}
+ .active {
+      background: var(--blue) !important;
+      color: var(--navy);
+    }
+
+    .active {
+      border-left: 4px solid var(--navy);
+    }
+.log{
+    margin: 20px;
+    width: calc(100% - 40px);
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    
+}
+.side-header{
+    text-align: center;
+   color: var(--navy);
+   padding: 10px;
+   
+}
+
+
+.content{
+      margin: 50PX auto;
+}
+.side-header h3{
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.side-header p{
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+
+
+.side-bottom{
+    padding: 15px 20px;
+}
+
+.status-box{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.status-box .dot{
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+}
+.container{
+    flex: 1;
+    min-height: 100vh;
+}
+.add{
+    padding:15px;
+}
+.msg-place{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:20px;
+    height:100%;
+    overflow-y:auto;
+}
+
+.sent-msg{
+    align-self:flex-end;
+    background:#1f0f49;
+    color:white;
+    padding:12px 18px;
+    border-radius:18px 18px 4px 18px;
+    max-width:70%;
+    font-size:14px;
+    line-height:1.4;
+    box-shadow:0 6px 14px rgba(31,15,73,0.18);
+    word-wrap:break-word;
+}
+.navbar {
+    background-color: var(--light);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+.logo img {
+    width: 100px;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+     transition: all 0.3s ease;
+}
+
+.nav-links a {
+    
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+    border-bottom: 2px solid var(--navy);
+   
+
+
+}
+
+/* Hamburger Button */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--navy);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Hamburger Active Animation */
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+.nav-menu{
+    display: flex;
+    align-items: center;
+  
+    
+}
+.center{
+    margin-right: 300px;
+}
+
+/* ========== BUTTONS ========== */
+.btn {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-outline {
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+    background: transparent;
+}
+
+.btn-primary {
+    background-color: var(--navy);
+    color: white !important;
+    border: none;
+}
+
+.btn:hover {
+    background-color: var(--blue);
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+
+.footer {
+  background: #1B2A4A;
+  color: #fff;
+  padding: 60px 5% 20px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-col a {
+  display: block;
+  color: #ccc;
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #4A90D9;
+  padding-left: 5px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #ccc;
+}
+
+.footer-logo {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  font-size: 14px;
+  color: #aaa;
+}
+    </style>
+</head>
+<body class="text-slate-800 bg-[#FAFBFF] font-['Plus_Jakarta_Sans']">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button id="open-sidebar" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/logo.png" alt="Home Assists logo" class="site-logo-img w-32 object-contain">
+                </div>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-slate-500"></i>
+                </div>
+                <a href="notifications.html" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white font-bold">5</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+                <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/logo.png" alt="Home Assists logo" class="sidebar-logo-img">
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+                <a href="user-home.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Home</span>
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="booking.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Bookings</span>
+                </a>
+                <a href="chat.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="wallet.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>History</span>
+                </a>
+                <a href="notifications.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl relative">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="font-medium">Notifications</span>
+                    <span class="absolute right-3 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">5</span>
+                </a>
+                <a href="premium.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-yellow-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="crown" class="w-5 h-5 text-yellow-500"></i>
+                    <span>Premium</span>
+                </a>
+                <a href="help.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help &amp; Support</span>
+                </a>
+                <a href="setting.html" class="flex items-center gap-3 p-3 sidebar-active font-medium">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm relative overflow-visible">
+                <div class="absolute -top-3 -right-3 w-14 h-14 bg-blue-100 rounded-full opacity-40"></div>
+                <div class="relative">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mb-3 shadow border border-slate-100">
+                        <i data-lucide="crown" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Upgrade to Premium</h4>
+                    <p class="text-xs text-blue-700 mb-4">Get more benefits &amp; save more!</p>
+                    <a href="premium.html" class="block text-center w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition">
+                        Upgrade Now
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Desktop Header -->
+                        <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b sticky top-0 z-40">
+                <div class="flex items-center gap-6 flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 text-slate-500 min-w-max">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm">Lahore, Pakistan</span>
+                    </div>
+                    <div class="flex flex-1 items-center bg-slate-100 rounded-xl px-4 py-2">
+                        <input id="desktop-search" type="text" placeholder="Search for services (e.g. plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm">
+                        <button class="ml-2 bg-blue-600 p-1.5 rounded-lg text-white">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Become a Worker
+                    </a>
+                    <div class="flex items-center gap-4 border-l pl-6">
+                        <button class="text-slate-500 relative">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full pr-4 border border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold leading-none">Usman Ali</span>
+                                <span class="text-[10px] text-slate-500">Customer</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Content -->
+            <div class="p-4 lg:p-8 flex-1 space-y-8">
+                <!-- Account Settings -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Account Settings</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between pb-4 border-b">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Email Address</h4>
+                                <p class="text-sm text-slate-600">your@email.com</p>
+                            </div>
+                            <button class="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">Change</button>
+                        </div>
+                        <div class="flex items-center justify-between pb-4 border-b">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Password</h4>
+                                <p class="text-sm text-slate-600">Last changed 3 months ago</p>
+                            </div>
+                            <button class="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">Update</button>
+                        </div>
+                        <div class="flex items-center justify-between pb-4 border-b">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Phone Number</h4>
+                                <p class="text-sm text-slate-600">+92 300 1234567</p>
+                            </div>
+                            <button class="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">Update</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Notifications</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Push Notifications</h4>
+                                <p class="text-sm text-slate-600">Get alerts for bookings and messages</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Email Notifications</h4>
+                                <p class="text-sm text-slate-600">Get updates via email</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">SMS Notifications</h4>
+                                <p class="text-sm text-slate-600">Get important updates via SMS</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Privacy & Security</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between pb-4 border-b">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Profile Visibility</h4>
+                                <p class="text-sm text-slate-600">Make profile public or private</p>
+                            </div>
+                            <select class="px-4 py-2 border border-slate-200 rounded-lg bg-white">
+                                <option>Public</option>
+                                <option>Private</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between pb-4 border-b">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Two-Factor Authentication</h4>
+                                <p class="text-sm text-slate-600">Add extra security to your account</p>
+                            </div>
+                            <button class="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">Enable</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-semibold text-slate-800">Data Download</h4>
+                                <p class="text-sm text-slate-600">Download all your personal data</p>
+                            </div>
+                            <button class="px-4 py-2 text-blue-600 font-medium hover:bg-blue-50 rounded-lg transition-colors">Download</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="bg-red-50 border-2 border-red-200 rounded-xl p-8">
+                    <h2 class="text-2xl font-bold text-red-900 mb-6">Danger Zone</h2>
+                    <button class="w-full px-6 py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors">Delete Account Permanently</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-bold mb-4">Home Assists</h3>
+                    <p class="text-slate-400 text-sm">Your trusted platform to find verified home service professionals anytime, anywhere.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="user-home.html" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="categories.html" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="help.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Services</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Plumbing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrician</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AC Repair</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <p class="text-slate-400 text-sm">Email: support@homeassist.com</p>
+                    <p class="text-slate-400 text-sm">Phone: +92 300 1234567</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-400 text-sm">
+                <p>© 2025 HomeAssist | All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="user-script.js"></script>
+    <script>
+        // Sidebar management
+        const setupSidebar = () => {
+            const sidebar = document.getElementById('main-sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const closeBtn = document.getElementById('close-sidebar');
+            const openBtn = document.getElementById('open-sidebar');
+
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    sidebar.classList.remove('-translate-x-full');
+                    overlay.classList.remove('hidden');
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', () => {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                });
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', setupSidebar);
+    </script>
+</body>
+</html>
+        <a class="logo" href="#">
+            <img src="./assets/logo.png" alt="logo">
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+            <div class="nav-links center">
+                <a href="#">Home</a>
+                <a href="#service">Services</a>
+                <a href="#work">How it Works</a>
+                <a href="#faq">Faq's</a>
+            </div>
+
+           <div class="nav-links right">
+    <button 
+        onclick="logoutUser()"
+        style="width:100%; padding:12px; background:var(--navy); color:white; border:none; border-radius:12px; font-weight:600;">
+        Logout
+    </button>
+</div>
+               
+            </div>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <div class="main-container">
+        <div class="side-nav">
+            <div class="nav-options">
+                <div class="side-header">
+                    <h1>HomeAssist</h1>
+                </div>
+                
+               <ul>
+ <li><a href="user-home.html"><i class="fa-solid fa-house"></i> Home</a></li>
+
+<li><a href="categories.html"><i class="fa-solid fa-border-all"></i> Categories</a></li>
+
+<li><a href="bookings.html"><i class="fa-solid fa-calendar-check"></i> Bookings</a></li>
+
+<li><a href="chat.html"><i class="fa-solid fa-comments"></i> Chat</a></li>
+
+<li><a href="wallet.html"><i class="fa-solid fa-wallet"></i> Wallet</a></li>
+
+<li><a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+
+<li><a href="user-profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
+
+<li><a href="premium.html"><i class="fa-solid fa-crown"></i> Premium</a></li>
+
+<li><a href="help.html"><i class="fa-solid fa-circle-question"></i> Help & Support</a></li>
+
+<li class="active"><a href="setting.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+</ul>
+                
+                <div style="padding:20px;">
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:15px;">
+                        <div style="width:12px; height:12px; background:#22c55e; border-radius:50%; box-shadow:0 0 10px #22c55e;"></div>
+                        <span>Online</span>
+                    </div>
+                    <button  onclick="logoutUser()" style="width:100%; padding:12px; background:var(--blue); color:white; border:none; border-radius:12px; font-weight:600;">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1 class="page-title">Settings</h1>
+
+            <div class="settings-container">
+
+                <div class="setting-section">
+                    <h3>Account Information</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Full Name</h4>
+                            <p id="fullName">Loading...</p>
+                        </div>
+                       <button class="btn-edit" onclick="editName()">Edit</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Address</h4>
+                            <p id="email">Loading...</p>
+                        </div>
+                        <button class="btn-edit" onclick="editEmail()">Change</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Phone Number</h4>
+                            <p id="phone">Loading...</p>
+                        </div>
+                       <button class="btn-edit" onclick="editPhone()">Change</button>
+                    </div>
+                </div>
+
+                <div class="setting-section">
+                    <h3>Preferences</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Notifications</h4>
+                            <p>Receive updates about bookings and messages</p>
+                        </div>
+                        <label class="toggle-switch">
+                          <input id="notifications" type="checkbox"
+onchange="saveToggle('notifications', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Email Notifications</h4>
+                            <p>Promotional emails and offers</p>
+                        </div>
+                        <label class="toggle-switch">
+                           <input id="emailNotifications" type="checkbox"
+onchange="saveToggle('emailNotifications', this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-section">
+                    <h3>Security</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Change Password</h4>
+                            <p>Last changed 2 months ago</p>
+                        </div>
+                       <button class="btn-edit" onclick="changePassword()">Update Password</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Two-Factor Authentication</h4>
+                            <p>Add extra layer of security</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="setting-section">
+                    <h3>App Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Language</h4>
+                            <p>English</p>
+                        </div>
+                       <button class="btn-edit" onclick="clearCache()">Clear</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h4>Clear Cache</h4>
+                            <p>Free up 124 MB</p>
+                        </div>
+                        <button class="btn-edit">Clear</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="assets/logo.png" height="100px" alt="">
+                <p>Your trusted platform to find verified home service professionals anytime, anywhere.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#">Home</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">Plumbing</a>
+                <a href="#">Electrician</a>
+                <a href="#">Cleaning</a>
+                <a href="#">AC Repair</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>Email: support@homeassist.com</p>
+                <p>Phone: +92 300 1234567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 HomeAssist | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- ================== FIREBASE SCRIPT ================== -->
+<!-- ================== FIREBASE SCRIPT (Fixed & Working) ================== -->
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAZDXtyBvwcRtKWR32XVmMF_nOoFtSjuHM",
+  authDomain: "home-assists-2c9c1.firebaseapp.com",
+  projectId: "home-assists-2c9c1",
+  storageBucket: "home-assists-2c9c1.firebasestorage.app",
+  messagingSenderId: "162468247546",
+  appId: "1:162468247546:web:9259f4b23589a17f46d643"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+// elements
+const fullNameEl = document.getElementById("fullName");
+const emailEl = document.getElementById("email");
+const phoneEl = document.getElementById("phone");
+
+// ================= NO REDIRECT AUTH =================
+auth.onAuthStateChanged(async (user) => {
+
+    // ❌ NO REDIRECT (IMPORTANT)
+    if (!user) {
+        fullNameEl.textContent = "Guest User";
+        emailEl.textContent = "Not Logged In";
+        phoneEl.textContent = "Not Available";
+        return;
+    }
+
+    // show firebase auth data
+    fullNameEl.textContent = user.displayName || "Not Set";
+    emailEl.textContent = user.email || "Not Available";
+
+    try {
+        const doc = await db.collection("users").doc(user.uid).get();
+
+        if (doc.exists) {
+            const data = doc.data();
+            phoneEl.textContent = data.phone || "Not Added";
+
+            document.getElementById("notifications").checked =
+                data.notifications ?? true;
+
+            document.getElementById("emailNotifications").checked =
+                data.emailNotifications ?? false;
+        } else {
+            phoneEl.textContent = "Not Added";
+        }
+
+    } catch (err) {
+        console.log(err.message);
+    }
+});
+
+
+// ================= EDIT NAME =================
+async function editName() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const newName = prompt("Enter new name");
+    if (!newName) return;
+
+    await user.updateProfile({ displayName: newName });
+
+    await db.collection("users").doc(user.uid).set({
+        fullName: newName
+    }, { merge: true });
+
+    fullNameEl.textContent = newName;
+    alert("Name updated");
+}
+
+
+// ================= EDIT PHONE =================
+async function editPhone() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const phone = prompt("Enter phone number");
+    if (!phone) return;
+
+    await db.collection("users").doc(user.uid).set({
+        phone: phone
+    }, { merge: true });
+
+    phoneEl.textContent = phone;
+    alert("Phone updated");
+}
+
+
+// ================= TOGGLE SAVE =================
+function saveToggle(field, value) {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    db.collection("users").doc(user.uid).set({
+        [field]: value
+    }, { merge: true });
+}
+
+
+// ================= PASSWORD RESET =================
+function changePassword() {
+    const user = auth.currentUser;
+    if (!user) {
+        alert("Login required later feature");
+        return;
+    }
+
+    auth.sendPasswordResetEmail(user.email)
+        .then(() => alert("Password reset email sent"))
+        .catch(err => alert(err.message));
+}
+
+
+// ================= CLEAR CACHE =================
+function clearCache() {
+    localStorage.clear();
+    sessionStorage.clear();
+    alert("Cache cleared");
+}
+
+
+// ================= LOGOUT =================
+function logoutUser() {
+    auth.signOut().then(() => {
+        window.location.href = "landing.html";
+    });
+}
+
+
+// expose globally
+window.editName = editName;
+window.editPhone = editPhone;
+window.saveToggle = saveToggle;
+window.changePassword = changePassword;
+window.clearCache = clearCache;
+window.logoutUser = logoutUser;
+</script>
+
+
+</body>
+</html>
