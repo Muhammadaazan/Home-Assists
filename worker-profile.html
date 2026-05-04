@@ -1,263 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Worker Profile</title>
-  <link rel="stylesheet" href="worker-profile.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="worker-home.css">
 </head>
-<body>
+<body class="text-slate-800 bg-[#FAFBFF] font-['Plus_Jakarta_Sans']">
 
-  <nav class="navbar">
-        <a class="logo" href="#">
-            <img src="./assets/image/home.jpg" style="width: 100px; height: 75px;" alt="Home Assists">
-        </a>
-        <div class="nav-links">
-            <a href="worker-home.html">Home</a>
-            <a href="#">Services</a>
-            <a href="#">How it Works</a>
-            <a href="#">About</a>
-            <button onclick="logoutUser()" class="btn btn-primary">
-    Logout
-</button>
-        </div>
-    </nav>
-<div class="main-container">
-
-      <div class="side-nav">
-    <div class="nav-options">
-
-        
-        <div class="side-header">
-            <img src="assets/image/download.jpg" alt="user">
-            <h3>Usman Ali</h3>
-            <p>Carpenter • Pro Worker</p>
-        </div>
-
-        <hr>
-
-        <ul>
-            <li><i class="fa-solid fa-house"></i><a href="worker-home.html">Home</a></li>
-            <li><i class="fa-solid fa-calendar-check"></i><a href="#">Bookings</a></li>
-            <li><i class="fa-solid fa-screwdriver-wrench"></i><a href="#">My Services</a></li>
-            <li><i class="fa-solid fa-money-bill-trend-up"></i><a href="#">Earnings</a></li>
-            <li><i class="fa-solid fa-wallet"></i><a href="worker-wallet.html">Wallet</a></li>
-            <li><i class="fa-solid fa-chart-line"></i><a href="#">Analytics</a></li>
-            <li><i class="fa-solid fa-star"></i><a href="#">Reviews</a></li>
-            <li><i class="fa-solid fa-user"></i><a href="worker-profile.html">Profile</a></li>
-            <li><i class="fa-solid fa-toggle-on"></i><a href="#">Availability</a></li>
-            <li><i class="fa-solid fa-crown"></i><a href="premium.html">Subscriptions</a></li>
-            <li><i class="fa-solid fa-circle-question"></i><a href="worker-help-support.html">Help & Support</a></li>
-        </ul>
-
-        <!-- BOTTOM STATUS + LOGOUT -->
-        <div class="side-bottom">
-            <div class="status-box">
-                <span class="dot"></span>
-                <p>Online</p>
-            </div>
-
-            <button class="log">Logout</button>
-        </div>
-
-    </div>
-</div>
-
-
-  <main class="container">
-    <div class="main-section">
-       <div class="head">
-                <h1>My Profile</h1>
-                <div class="tgl-btn">
-                    <label class="toggle">
-                        <input type="checkbox" checked>
-                        <span class="slider"></span>
-                        <span class="status"></span>
-                    </label>
+    <!-- Mobile Top Header (only visible on mobile) -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button id="open-sidebar" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/logo.png" alt="Home Assists logo" class="site-logo-img">
                 </div>
-                <div class="workker">
-                    <img src="assets/image/download.jpg" alt="" height="80px" class="worker">
-                    <div class="Worker-little-about">
-                        <h3 class="worker-name">Usman Ali</h3>
-                        <p class="worker-profession">Carpenter</p>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/logo.png" alt="Home Assists logo" class="sidebar-logo-img">
                     </div>
-                </div>  
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
             </div>
 
+            <nav class="space-y-1 flex-1">
+                <a href="worker-home.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="worker-bookings.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Job Requests</span>
+                </a>
+                <a href="worker-services.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wrench" class="w-5 h-5"></i>
+                    <span>My Services</span>
+                </a>
+                <a href="worker-earnings.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="worker-wallet.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="worker-analytics.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="worker-reviews.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="worker-profile.html" class="flex items-center gap-3 p-3 sidebar-active font-medium">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="worker-availability.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="power" class="w-5 h-5"></i>
+                    <span>Availability</span>
+                </a>
+                <a href="worker-subscriptions.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-yellow-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="crown" class="w-5 h-5 text-yellow-500"></i>
+                    <span>Subscriptions</span>
+                </a>
+                <a href="worker-help-support.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="worker-settings.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-5 rounded-2xl border border-blue-100 shadow-sm relative overflow-visible">
+                <div class="absolute -top-3 -right-3 w-14 h-14 bg-blue-100 rounded-full opacity-40"></div>
+                <div class="relative">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center mb-3 shadow border border-slate-100">
+                        <i data-lucide="crown" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Upgrade to Premium</h4>
+                    <p class="text-xs text-blue-700 mb-4">
+                        Get more benefits & save more!
+                    </p>
+                    <a href="premium.html"
+                       class="block text-center w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition">
+                        Upgrade Now
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Desktop Header -->
+            <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b sticky top-0 z-40 shadow-sm">
+                <div class="flex items-center gap-6">
+                    <h2 class="text-2xl font-bold text-slate-900">My Profile</h2>
+                    <div class="flex items-center gap-2 text-slate-500 px-4 py-2 bg-slate-50 rounded-lg">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm">Lahore, Pakistan</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-4 border-l pl-6">
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">3</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full pr-4 border border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="Worker" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold leading-none">Usman Ali</span>
+                                <span class="text-[10px] text-slate-500">Professional</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="p-4 lg:p-8 space-y-8 flex-1 overflow-y-auto">
+                <!-- Profile Header Card -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 lg:p-8">
+                    <div class="flex flex-col lg:flex-row gap-8 items-start">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" alt="Usman Ali" class="w-24 h-24 lg:w-32 lg:h-32 rounded-xl object-cover shadow-lg border-4 border-blue-50">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h1 class="text-2xl lg:text-3xl font-bold text-slate-900">Usman Ali</h1>
+                                <div class="flex items-center gap-1 bg-green-50 px-3 py-1 rounded-full">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-green-600"></i>
+                                    <span class="text-sm font-medium text-green-700">Verified</span>
+                                </div>
+                            </div>
+                            <p class="text-lg text-blue-600 font-semibold mb-4">Plumber • Professional</p>
+                            
+                            <div class="flex flex-wrap gap-6 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                                    <span class="font-semibold">4.9</span>
+                                    <span class="text-slate-500">(120 Reviews)</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-600">
+                                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                    <span>5+ Years Experience</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-600">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    <span>Lahore, Pakistan</span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 leading-relaxed mb-6">Professional plumber with 5+ years experience in all plumbing services. I provide reliable, fast and affordable solutions for all your plumbing problems. Available for both residential and commercial work.</p>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2">
+                                    <i data-lucide="edit" class="w-4 h-4"></i>
+                                    Edit Profile
+                                </button>
+                                <button class="border border-slate-200 text-slate-700 px-6 py-2 rounded-lg font-semibold hover:bg-slate-50 transition-colors flex items-center gap-2">
+                                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                                    Message
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Status Box -->
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200 lg:w-80">
+                            <div class="space-y-4">
+                                <div>
+                                    <p class="text-sm text-slate-600 mb-1">Service Rate</p>
+                                    <h3 class="text-3xl font-bold text-slate-900">Rs. 800 <span class="text-lg text-slate-600">/hour</span></h3>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                    <span class="font-semibold text-green-700">Available Now</span>
+                                </div>
+                                <button class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+                                    Book Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services Section -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 lg:p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">My Services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+                                    <i data-lucide="wrench" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-2">Pipe Leakage</h4>
+                                    <p class="text-sm text-slate-600">Find and fix all types of pipe leakage issues. Quick diagnosis and reliable solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center text-white">
+                                    <i data-lucide="square" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-2">Bathroom Installation</h4>
+                                    <p class="text-sm text-slate-600">Professional bathroom installation and fitting services. Modern and traditional designs available.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-xl p-6 border border-cyan-200">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center text-white">
+                                    <i data-lucide="droplets" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900 mb-2">Water Tank Cleaning</h4>
+                                    <p class="text-sm text-slate-600">Clean your water tanks and keep water safe. Hygienic and professional service.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 lg:p-8">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Why Choose Me</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Verified Professional</h4>
+                                <p class="text-sm text-slate-600">Identity verified and background checked for your safety</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="clock" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">On-Time Service</h4>
+                                <p class="text-sm text-slate-600">Punctual and reliable service that respects your time</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="thumbs-up" class="w-6 h-6 text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Satisfaction Guarantee</h4>
+                                <p class="text-sm text-slate-600">100% satisfaction or your money back guarantee</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
+                                <i data-lucide="headphones" class="w-6 h-6 text-red-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">24/7 Support</h4>
+                                <p class="text-sm text-slate-600">We are here to help you anytime you need assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
     </div>
-    <a href="#" class="back-link">
-      <i class="fa-solid fa-arrow-left"></i> Back to Workers
-    </a>
 
-    <div class="content">
-
-     
-      <div class="left-section">
-        <div class="profile-card">
-          <img src="assets/image/person.jpg" alt="worker" class="worker-image">
-
-          <div class="worker-info">
-            <h1>Usman Ali <i class="fa-solid fa-circle-check"></i></h1>
-            <p class="profession">Plumber</p>
-
-            <p class="rating">
-              <i class="fa-solid fa-star"></i>
-              4.9 (120 Reviews)
-            </p>
-
-            <div class="details">
-              <span><i class="fa-regular fa-calendar"></i> 5+ Years Experience</span>
-              <span><i class="fa-solid fa-location-dot"></i> Lahore, Pakistan</span>
+    <!-- Footer -->
+    <footer class="bg-[#0a183d] text-gray-300 py-12 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Section: 4 Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏠</span>
+                        <h2 class="text-white text-xl font-bold">HomeAssist</h2>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Your trusted platform to earn by providing quality home services to customers.
+                    </p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="worker-home.html" class="hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="worker-services.html" class="hover:text-white transition-colors">My Services</a></li>
+                        <li><a href="worker-availability.html" class="hover:text-white transition-colors">Availability</a></li>
+                        <li><a href="worker-help-support.html" class="hover:text-white transition-colors">Help</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Earnings -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Earnings & Account</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="worker-bookings.html" class="hover:text-white transition-colors">Job Requests</a></li>
+                        <li><a href="worker-wallet.html" class="hover:text-white transition-colors">Wallet</a></li>
+                        <li><a href="worker-earnings.html" class="hover:text-white transition-colors">Earnings</a></li>
+                        <li><a href="worker-settings.html" class="hover:text-white transition-colors">Settings</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Contact -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Contact & Support</h3>
+                    <div class="space-y-3 text-sm">
+                        <p><span class="text-gray-400">Email:</span> <a href="mailto:worker-support@homeassist.com" class="hover:text-white">worker-support@homeassist.com</a></p>
+                        <p><span class="text-gray-400">Phone:</span> <a href="tel:+923001234567" class="hover:text-white">+92 300 1234567</a></p>
+                    </div>
+                </div>
             </div>
-
-            <div class="about">
-              <h3>About Me</h3>
-              <p>
-                Professional plumber with 5+ years experience in all plumbing
-                services. I provide reliable, fast and affordable solutions
-                for all your plumbing problems.
-              </p>
+            <!-- Divider -->
+            <div class="border-t border-gray-700/50 pt-8">
+                <p class="text-center text-sm text-gray-400">
+                    &copy; 2026 HomeAssist | All Rights Reserved
+                </p>
             </div>
-          </div>
         </div>
+    </footer>
 
-        <div class="services-box">
-          <h2>Services</h2>
+    <script>
+        function logoutUser() {
+            auth.signOut()
+                .then(() => {
+                    window.location.href = "landing.html";
+                })
+                .catch((error) => {
+                    console.log("Logout error:", error);
+                });
+        }
 
-          <div class="services-grid">
-            <div class="service-card">
-              <i class="fa-solid fa-faucet"></i>
-              <h4>Pipe Leakage</h4>
-              <p>Find and fix all types of pipe leakage issues.</p>
-            </div>
+        // Sidebar Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const openSidebarBtn = document.getElementById('open-sidebar');
+            const closeSidebarBtn = document.getElementById('close-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            const mainSidebar = document.getElementById('main-sidebar');
 
-            <div class="service-card">
-              <i class="fa-solid fa-toilet"></i>
-              <h4>Bathroom Installation</h4>
-              <p>Professional bathroom installation and fitting.</p>
-            </div>
+            if (openSidebarBtn) {
+                openSidebarBtn.addEventListener('click', function() {
+                    mainSidebar.classList.remove('-translate-x-full');
+                    sidebarOverlay.classList.remove('hidden');
+                });
+            }
 
-            <div class="service-card">
-              <i class="fa-solid fa-water"></i>
-              <h4>Water Tank Cleaning</h4>
-              <p>Clean your water tanks and keep water safe.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+            if (closeSidebarBtn) {
+                closeSidebarBtn.addEventListener('click', function() {
+                    mainSidebar.classList.add('-translate-x-full');
+                    sidebarOverlay.classList.add('hidden');
+                });
+            }
 
-      <!-- Right section -->
-      <aside class="right-section">
-        <div class="rate-box">
-          <p>Service Rate</p>
-          <h2>Rs. 800 <span>/ hour</span></h2>
-
-          <div class="available">
-            <span class="dot"></span> Available
-          </div>
-
-          <button class="book-btn">Book Now</button>
-
-          <div class="actions">
-            <button><i class="fa-regular fa-message"></i> Message</button>
-            <button><i class="fa-solid fa-phone"></i> Call</button>
-          </div>
-        </div>
-
-        <div class="features">
-          <div class="feature">
-            <i class="fa-regular fa-shield"></i>
-            <div>
-              <h4>Verified Professional</h4>
-              <p>Identity verified and background checked</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <i class="fa-regular fa-clock"></i>
-            <div>
-              <h4>On-Time Service</h4>
-              <p>Punctual and reliable service</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <i class="fa-regular fa-thumbs-up"></i>
-            <div>
-              <h4>Satisfaction Guarantee</h4>
-              <p>100% satisfaction or your money back</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <i class="fa-solid fa-headset"></i>
-            <div>
-              <h4>24/7 Support</h4>
-              <p>We are here to help anytime</p>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-    </div>
-  </main>
-  </div>
-   <footer class="footer">
-
-  <div class="footer-container">
-
-    <!-- LOGO + ABOUT -->
-    <div class="footer-col">
-      <img class="dmg" src="assets/image/logo.png" height="130px" alt="">
-      <p>Your trusted platform to find verified home service professionals anytime, anywhere.</p>
-    </div>
-
-    <!-- LINKS -->
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <a href="#">Home</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-    </div>
-
-    <!-- SERVICES -->
-    <div class="footer-col">
-      <h4>Services</h4>
-      <a href="#">Plumbing</a>
-      <a href="#">Electrician</a>
-      <a href="#">Cleaning</a>
-      <a href="#">AC Repair</a>
-    </div>
-
-    <!-- CONTACT -->
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <p>Email: support@homeassist.com</p>
-      <p>Phone: +92 300 1234567</p>
-    </div>
-
-  </div>
-
-  <!-- BOTTOM -->
-  <div class="footer-bottom">
-    <p>© 2025 HomeAssist | All Rights Reserved</p>
-  </div>
-
-</footer>
-
-</body>
-<script src="profile.js"></script>
-<script>
-    function logoutUser() {
-    auth.signOut()
-        .then(() => {
-            window.location.href = "landing.html";
-        })
-        .catch((error) => {
-            console.log("Logout error:", error);
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', function() {
+                    mainSidebar.classList.add('-translate-x-full');
+                    sidebarOverlay.classList.add('hidden');
+                });
+            }
         });
-}
-</script>
+
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
 </html>
